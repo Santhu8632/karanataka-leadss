@@ -1,0 +1,159 @@
+body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header-section {
+    padding: 40px 0 20px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 0 0 50px 50px;
+    margin-bottom: 30px;
+}
+
+.main-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+
+.sub-title {
+    opacity: 0.9;
+    font-size: 1.2rem;
+}
+
+.search-section {
+    margin-top: -30px;
+}
+
+.card {
+    border-radius: 15px;
+    border: none;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.summary-card {
+    border-radius: 15px;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-card h5 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.summary-card h2 {
+    font-weight: 700;
+    margin: 0;
+}
+
+.total-leads {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.warm-leads {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.high-intent {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    color: white;
+}
+
+.conversion-rate {
+    background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+    color: white;
+}
+
+.status-high {
+    background-color: #f6d365;
+    color: #333;
+    font-weight: 600;
+}
+
+.status-warm {
+    background-color: #4facfe;
+    color: white;
+}
+
+.status-low {
+    background-color: #f093fb;
+    color: white;
+}
+
+.table {
+    font-size: 0.9rem;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-top: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.btn-success {
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+#loadingSpinner {
+    padding: 100px 0;
+}
+
+#loadingSpinner .spinner-border {
+    border-width: 6px;
+}
+
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 1.8rem;
+    }
+    
+    .sub-title {
+        font-size: 1rem;
+    }
+    
+    .summary-card {
+        margin-bottom: 15px;
+    }
+}

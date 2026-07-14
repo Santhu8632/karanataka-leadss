@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karnataka Business Lead Generator | Pro</title>
+  <!-- Bootstrap 5 & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    /* ---------- global reset & variables ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;
+      color: #1a2639;
+      overflow-x: hidden;
+    }
+    .container-fluid {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+    /* ---------- glassmorphism & 3D depth ---------- */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.25);
+      border-radius: 32px;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 30px 50px -16px rgba(0, 40, 80, 0.35);
+    }
+    /* ---------- 3D animated header ---------- */
+    .header-section {
+      margin-bottom: 2.5rem;
+      perspective: 1200px;
+    }
+    .main-title {
+      font-weight: 800;
+      font-size: 3.2rem;
+      background: linear-gradient(145deg, #0b2b5c, #1b4a8b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      transform: rotateX(2deg) rotateY(-1deg) translateZ(20px);
+      animation: floatGlow 4s ease-in-out infinite;
+      text-shadow: 0 12px 30px rgba(21, 67, 145, 0.15);
+      letter-spacing: -0.02em;
+    }
+    @keyframes floatGlow {
+      0% { transform: rotateX(2deg) rotateY(-1deg) translateZ(20px); }
+      50% { transform: rotateX(1deg) rotateY(1deg) translateZ(30px); text-shadow: 0 20px 40px rgba(21, 67, 145, 0.3); }
+      100% { transform: rotateX(2deg) rotateY(-1deg) translateZ(20px); }
+    }
+    .sub-title {
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #2c3e66;
+      opacity: 0.9;
+      letter-spacing: 1px;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 0.3rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    /* ---------- search card 3D ---------- */
+    .search-section .card {
+      border: none;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 0 25px 50px -12px rgba(0, 20, 40, 0.3);
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(1deg) rotateY(0.5deg);
+    }
+    .search-section .card:hover {
+      transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-4px);
+      box-shadow: 0 40px 60px -16px rgba(0, 40, 80, 0.4);
+    }
+    .form-control, .form-select {
+      border-radius: 60px;
+      padding: 0.8rem 1.5rem;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(4px);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #1b4a8b;
+      box-shadow: 0 0 0 4px rgba(27, 74, 139, 0.15);
+      background: white;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1b4a8b, #0f2f5e);
+      border: none;
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 0 12px 24px -8px rgba(21, 67, 145, 0.3);
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 32px -10px rgba(21, 67, 145, 0.5);
+      background: linear-gradient(135deg, #1f5bb5, #123b72);
+    }
+    .btn-success {
+      border-radius: 60px;
+      padding: 0.6rem 1.8rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #0e7c5e, #0a5a44);
+      border: none;
+      box-shadow: 0 8px 18px -6px rgba(14, 124, 94, 0.4);
+      transition: all 0.2s;
+    }
+    .btn-success:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 28px -8px rgba(14, 124, 94, 0.5);
+    }
+    .btn-secondary {
+      border-radius: 60px;
+      padding: 0.6rem 1.8rem;
+      background: rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.1);
+      color: #1a2639;
+      font-weight: 600;
+    }
+    .btn-secondary:hover {
+      background: rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    /* ---------- summary cards with 3D tilt ---------- */
+    .summary-card {
+      border: none;
+      border-radius: 28px;
+      padding: 1.2rem 0.5rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 16px 32px -12px rgba(0, 20, 40, 0.15);
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .summary-card:hover {
+      transform: translateY(-8px) rotateX(2deg) rotateY(1deg);
+      box-shadow: 0 28px 48px -16px rgba(0, 40, 80, 0.3);
+    }
+    .summary-card h5 {
+      font-weight: 600;
+      color: #1e2f4a;
+      opacity: 0.7;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .summary-card h2 {
+      font-weight: 800;
+      font-size: 2.8rem;
+      background: linear-gradient(145deg, #0b2b5c, #1b4a8b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .total-leads { border-left: 6px solid #1b4a8b; }
+    .warm-leads { border-left: 6px solid #f1b24a; }
+    .high-intent { border-left: 6px solid #e85d3a; }
+    .conversion-rate { border-left: 6px solid #27ae60; }
+    /* ---------- table modern ---------- */
+    .table {
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      font-size: 0.95rem;
+    }
+    .table thead th {
+      border: none;
+      background: rgba(27, 74, 139, 0.05);
+      backdrop-filter: blur(4px);
+      color: #0b2b5c;
+      font-weight: 700;
+      padding: 1rem 0.8rem;
+      border-radius: 20px 20px 0 0;
+      letter-spacing: 0.4px;
+    }
+    .table tbody tr {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transform: scale(1);
+    }
+    .table tbody tr:hover {
+      transform: scale(1.01) translateY(-3px);
+      background: white;
+      box-shadow: 0 16px 28px -12px rgba(0, 20, 40, 0.2);
+    }
+    .table tbody td {
+      border: none;
+      padding: 1rem 0.8rem;
+      vertical-align: middle;
+      background: transparent;
+    }
+    .badge {
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.3px;
+    }
+    .status-high { background: #e85d3a; color: white; }
+    .status-warm { background: #f1b24a; color: #1a1a1a; }
+    .status-low { background: #6c7a91; color: white; }
+    /* ---------- developer profile card (3D + photo) ---------- */
+    .dev-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 60px 60px 60px 20px;
+      padding: 1.2rem 2rem 1.2rem 1.2rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.2);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+      transform: perspective(800px) rotateX(1deg) rotateY(-1deg);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .dev-card:hover {
+      transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(-4px);
+      box-shadow: 0 30px 50px -14px rgba(0, 40, 80, 0.3);
+    }
+    .dev-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 60px;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      background: #d9e2ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1b4a8b;
+    }
+    .dev-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 60px;
+      object-fit: cover;
+    }
+    .dev-info {
+      flex: 1;
+    }
+    .dev-name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #0b2b5c;
+      margin-bottom: 0.1rem;
+      letter-spacing: -0.3px;
+    }
+    .dev-title {
+      font-weight: 500;
+      color: #2c3e66;
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+    .dev-badge {
+      background: linear-gradient(135deg, #1b4a8b, #0f2f5e);
+      color: white;
+      border-radius: 60px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    /* ---------- loading spinner 3D ---------- */
+    .spinner-border {
+      border-width: 6px;
+      animation: spin3D 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    }
+    @keyframes spin3D {
+      0% { transform: rotateY(0deg) rotateX(0deg); }
+      50% { transform: rotateY(180deg) rotateX(20deg); }
+      100% { transform: rotateY(360deg) rotateX(0deg); }
+    }
+    /* ---------- responsive ---------- */
+    @media (max-width: 768px) {
+      .container-fluid { padding: 1rem; }
+      .main-title { font-size: 2.2rem; }
+      .dev-card { flex-direction: column; align-items: center; text-align: center; border-radius: 40px; }
+    }
+    /* small touch */
+    .fa-bullseye { filter: drop-shadow(0 6px 12px rgba(27,74,139,0.2)); }
+    .form-check-input:checked {
+      background-color: #1b4a8b;
+      border-color: #1b4a8b;
+    }
+  </style>
+</head>
+<body>
+<div class="container-fluid">
+
+  <!-- ========== HEADER with 3D animation ========== -->
+  <div class="header-section text-center" data-aos="fade-down" data-aos-duration="1000">
+    <h1 class="main-title">
+      <i class="fas fa-bullseye text-primary" style="color:#1b4a8b !important;"></i>
+      Karnataka Lead Generator
+    </h1>
+    <p class="sub-title"><i class="fas fa-map-pin me-2"></i>Find warm business leads across Karnataka</p>
+  </div>
+
+  <!-- ========== SEARCH FORM (glass + 3D) ========== -->
+  <div class="search-section" data-aos="fade-up" data-aos-duration="900">
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="card shadow-lg">
+          <div class="card-body p-4 p-md-5">
+            <form id="searchForm">
+              <div class="row g-4 align-items-end">
+                <div class="col-md-5">
+                  <label class="fw-semibold text-secondary"><i class="fas fa-city me-1"></i> District</label>
+                  <select class="form-select" id="district" required>
+                    <option value="">-- Select District --</option>
+                    <option value="Bengaluru Urban">Bengaluru Urban</option>
+                    <option value="Mysuru">Mysuru</option>
+                    <option value="Hubballi">Hubballi</option>
+                    <option value="Mangaluru">Mangaluru</option>
+                    <option value="Belagavi">Belagavi</option>
+                    <option value="Kalaburagi">Kalaburagi</option>
+                  </select>
+                </div>
+                <div class="col-md-5">
+                  <label class="fw-semibold text-secondary"><i class="fas fa-building me-1"></i> Business Type</label>
+                  <select class="form-select" id="businessType" required>
+                    <option value="">-- Select Business Type --</option>
+                    <option value="IT Services">IT Services</option>
+                    <option value="Manufacturing">Manufacturing</option>
+                    <option value="Retail">Retail</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Real Estate">Real Estate</option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <button type="submit" class="btn btn-primary btn-block w-100" id="searchBtn">
+                    <i class="fas fa-search me-1"></i> Search
+                  </button>
+                </div>
+              </div>
+              <div class="row mt-4">
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="includeMeta" checked>
+                    <label class="form-check-label fw-medium" for="includeMeta">
+                      <i class="fas fa-ad me-1"></i> Include Meta Ad Library (active advertisers)
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== RESULTS SECTION ========== -->
+  <div id="resultsSection" style="display: none;">
+
+    <!-- Summary cards with 3D hover -->
+    <div class="row mt-5 g-4" id="summaryCards" data-aos="fade-up" data-aos-duration="800">
+      <div class="col-md-3"><div class="card summary-card total-leads text-center"><div class="card-body"><h5><i class="fas fa-database me-1"></i>Total Leads</h5><h2 id="totalLeads">0</h2></div></div></div>
+      <div class="col-md-3"><div class="card summary-card warm-leads text-center"><div class="card-body"><h5><i class="fas fa-fire me-1"></i>Warm Leads</h5><h2 id="warmLeads">0</h2></div></div></div>
+      <div class="col-md-3"><div class="card summary-card high-intent text-center"><div class="card-body"><h5><i class="fas fa-bolt me-1"></i>High Intent</h5><h2 id="highIntent">0</h2></div></div></div>
+      <div class="col-md-3"><div class="card summary-card conversion-rate text-center"><div class="card-body"><h5><i class="fas fa-chart-line me-1"></i>Conversion</h5><h2 id="conversionRate">0%</h2></div></div></div>
+    </div>
+
+    <!-- Actions + Developer card integrated -->
+    <div class="row mt-4 align-items-center g-3">
+      <div class="col-md-6 d-flex gap-3 flex-wrap">
+        <button class="btn btn-success" id="exportBtn"><i class="fas fa-file-export me-1"></i> Export CSV</button>
+        <button class="btn btn-secondary" id="clearBtn"><i class="fas fa-undo me-1"></i> Clear</button>
+      </div>
+      <div class="col-md-6 d-flex justify-content-md-end">
+        <!-- Developer Card with PHOTO & 3D -->
+        <div class="dev-card" data-aos="flip-left" data-aos-duration="1000">
+          <div class="dev-avatar">
+            <!-- Replace src with your actual photo. For demo, we use a placeholder avatar -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231b4a8b' /%3E%3Ctext x='50' y='58' font-size='32' text-anchor='middle' fill='white' font-family='Arial'%3ESK%3C/text%3E%3C/svg%3E" alt="Santhosh Kumar" />
+          </div>
+          <div class="dev-info">
+            <div class="dev-name">Santhosh Kumar K R</div>
+            <div class="dev-title"><i class="fas fa-code me-1"></i>Software Design &amp; Developer</div>
+            <span class="dev-badge mt-1 d-inline-block"><i class="fas fa-crown me-1"></i>Software Design & Developer</span>
+          </div>
+          <i class="fas fa-3d fa-cube" style="color:#1b4a8b; opacity:0.3; font-size:2.5rem;"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Table -->
+    <div class="row mt-4" data-aos="fade-up" data-aos-duration="900">
+      <div class="col-12">
+        <div class="card glass-card p-2">
+          <div class="card-body table-responsive">
+            <table class="table table-hover" id="leadsTable">
+              <thead><tr><th>Company</th><th>Address</th><th>Contact</th><th>Decision Maker</th><th>Status</th><th>Warm Reasons</th><th>Source</th></tr></thead>
+              <tbody id="leadsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner 3D -->
+  <div id="loadingSpinner" style="display: none;">
+    <div class="text-center mt-5" data-aos="zoom-in">
+      <div class="spinner-border text-primary" role="status" style="width: 5rem; height: 5rem;"></div>
+      <h4 class="mt-4 fw-bold">Searching for leads...</h4>
+      <p class="text-muted">This may take 30-60 seconds</p>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER with developer credit ========== -->
+  <footer class="mt-5 pt-3 text-center text-muted border-top border-light">
+    <p class="small"><i class="fas fa-copyright me-1"></i> 2026 · Crafted with <i class="fas fa-heart" style="color:#e85d3a;"></i> by <strong>Santhosh Kumar K R</strong> — Software Design &amp; Developer</p>
+  </footer>
+
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Init AOS (scroll animations)
+  AOS.init({ once: false, mirror: true, duration: 800 });
+
+  $(document).ready(function() {
+    let currentLeads = [];
+
+    // Search handler
+    $('#searchForm').on('submit', function(e) {
+      e.preventDefault();
+      performSearch();
+    });
+
+    $('#exportBtn').on('click', function() { exportLeads(); });
+    $('#clearBtn').on('click', function() {
+      $('#resultsSection').hide();
+      $('#leadsBody').empty();
+      currentLeads = [];
+      $('#totalLeads, #warmLeads, #highIntent').text('0');
+      $('#conversionRate').text('0%');
+    });
+
+    function performSearch() {
+      const district = $('#district').val();
+      const businessType = $('#businessType').val();
+      const includeMeta = $('#includeMeta').is(':checked');
+      if (!district || !businessType) { alert('Please select both district and business type'); return; }
+
+      $('#loadingSpinner').show();
+      $('#resultsSection').hide();
+
+      // Simulate API call with mock data (professional demo)
+      setTimeout(() => {
+        $('#loadingSpinner').hide();
+        const mockLeads = generateMockLeads(district, businessType);
+        currentLeads = mockLeads;
+        displayResults(mockLeads);
+      }, 1200);
+    }
+
+    // Mock data generator (rich, realistic)
+    function generateMockLeads(district, type) {
+      const names = ['Axiom Solutions', 'Vista Tech', 'Prime Manufacturing', 'Healwell Clinics', 'EduNova', 'Urban Spaces', 'Nova IT', 'GreenLeaf Retail'];
+      const addresses = [`${district} Industrial Area`, `${district} Tech Park`, `${district} Main Rd`, `${district} Business Hub`, `${district} Downtown`];
+      const contacts = ['+91 98765 43210', '+91 87654 32109', '+91 76543 21098', '+91 65432 10987'];
+      const decisionMakers = ['Ravi Kumar (CEO)', 'Priya Singh (Director)', 'Amit Patel (MD)', 'Sneha Reddy (VP)', 'Vikram Rao (Founder)'];
+      const warmReasons = [['Active on Meta Ads', 'High engagement'], ['New website', 'Recent funding'], ['Hiring actively', 'Expanding team'], ['Launched product', 'High social activity']];
+      const statuses = ['🔥 High Intent', 'Warm Lead', 'Warm Lead', 'Cold Lead'];
+      const sources = ['Meta Ad Library', 'Google Maps', 'LinkedIn', 'Website'];
+
+      return Array.from({ length: 7 + Math.floor(Math.random() * 4) }, (_, i) => {
+        const warmIdx = i % warmReasons.length;
+        const statusIdx = (i % 3 === 0) ? 0 : (i % 2 === 0 ? 1 : 2);
+        return {
+          company_name: names[i % names.length] + (i+1),
+          address: addresses[i % addresses.length] + ', ' + district,
+          contact: contacts[i % contacts.length],
+          decision_maker: decisionMakers[i % decisionMakers.length],
+          title: ['CEO', 'Director', 'Founder', 'Manager'][i % 4],
+          email: `info@${names[i % names.length].toLowerCase()}.com`,
+          lead_status: statuses[statusIdx],
+          warm_reasons: warmReasons[i % warmReasons.length],
+          source: sources[i % sources.length]
+        };
+      });
+    }
+
+    function displayResults(leads) {
+      const total = leads.length;
+      const warm = leads.filter(l => l.lead_status.includes('Warm') || l.lead_status.includes('High')).length;
+      const high = leads.filter(l => l.lead_status.includes('High')).length;
+      const rate = total > 0 ? Math.round((warm / total) * 100) : 0;
+
+      $('#totalLeads').text(total);
+      $('#warmLeads').text(warm);
+      $('#highIntent').text(high);
+      $('#conversionRate').text(rate + '%');
+
+      const tbody = $('#leadsBody');
+      tbody.empty();
+      if (leads.length === 0) {
+        tbody.html('<tr><td colspan="7" class="text-center py-4">No leads found</td></tr>');
+      } else {
+        leads.forEach(lead => {
+          const cls = lead.lead_status.includes('High') ? 'status-high' : 
+                      lead.lead_status.includes('Warm') ? 'status-warm' : 'status-low';
+          const row = `
+            <tr>
+              <td><strong>${lead.company_name}</strong></td>
+              <td>${lead.address}</td>
+              <td>${lead.contact}</td>
+              <td><strong>${lead.decision_maker}</strong><br><small>${lead.title || ''}</small><br><small class="text-muted">${lead.email || ''}</small></td>
+              <td><span class="badge ${cls}">${lead.lead_status}</span></td>
+              <td>${(lead.warm_reasons || []).join('<br>') || '—'}</td>
+              <td>${lead.source}</td>
+            </tr>
+          `;
+          tbody.append(row);
+        });
+      }
+      $('#resultsSection').show();
+    }
+
+    function exportLeads() {
+      if (currentLeads.length === 0) { alert('No leads to export'); return; }
+      // Generate CSV and download
+      let csv = 'Company,Address,Contact,Decision Maker,Status,Warm Reasons,Source\n';
+      currentLeads.forEach(l => {
+        csv += `"${l.company_name}","${l.address}","${l.contact}","${l.decision_maker}","${l.lead_status}","${(l.warm_reasons || []).join('; ')}","${l.source}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `karnataka_leads_${Date.now()}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+  });
+</script>
+</body>
+</html>
