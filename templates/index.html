@@ -96,6 +96,8 @@
       transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-4px);
       box-shadow: 0 40px 60px -16px rgba(0, 40, 80, 0.4);
     }
+    
+    /* ---------- FIX: Single Dropdown Arrow ---------- */
     .form-control, .form-select {
       border-radius: 60px;
       padding: 0.8rem 1.5rem;
@@ -104,12 +106,56 @@
       backdrop-filter: blur(4px);
       font-weight: 500;
       transition: all 0.2s;
+      min-height: 56px;
+      cursor: pointer;
     }
-    .form-control:focus, .form-select:focus {
+    
+    /* Remove native arrow and use custom single arrow */
+    .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231b4a8b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 14px 12px;
+      padding-right: 3.5rem;
+      background-color: rgba(255,255,255,0.6);
+    }
+    
+    /* Fix for Firefox - remove double arrow */
+    .form-select::-ms-expand {
+      display: none;
+    }
+    
+    /* Ensure no double arrow on any browser */
+    select.form-select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231b4a8b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+      background-repeat: no-repeat !important;
+      background-position: right 1.2rem center !important;
+      background-size: 14px 12px !important;
+      padding-right: 3.5rem !important;
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+    }
+    
+    /* Remove any browser default arrow */
+    .form-select:focus {
       border-color: #1b4a8b;
       box-shadow: 0 0 0 4px rgba(27, 74, 139, 0.15);
-      background: white;
+      background-color: white;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231b4a8b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
     }
+    
+    .form-select option {
+      padding: 12px 16px;
+      font-size: 1rem;
+      min-height: 40px;
+      background: white;
+      color: #1a2639;
+    }
+    
     .btn-primary {
       background: linear-gradient(135deg, #1b4a8b, #0f2f5e);
       border: none;
@@ -263,6 +309,7 @@
       font-size: 2rem;
       font-weight: 700;
       color: #1b4a8b;
+      overflow: hidden;
     }
     .dev-avatar img {
       width: 100%;
@@ -310,12 +357,37 @@
       .container-fluid { padding: 1rem; }
       .main-title { font-size: 2.2rem; }
       .dev-card { flex-direction: column; align-items: center; text-align: center; border-radius: 40px; }
+      .form-select {
+        min-height: 50px;
+        font-size: 16px;
+        padding-right: 3rem;
+      }
     }
     /* small touch */
     .fa-bullseye { filter: drop-shadow(0 6px 12px rgba(27,74,139,0.2)); }
     .form-check-input:checked {
       background-color: #1b4a8b;
       border-color: #1b4a8b;
+    }
+
+    /* Fix for dropdown scrolling on all browsers */
+    select.form-select {
+      max-height: 200px;
+    }
+    .search-section .card {
+      position: relative;
+      z-index: 10;
+    }
+    .form-select {
+      position: relative;
+      z-index: 20;
+    }
+    /* Firefox specific fix for double arrow */
+    @-moz-document url-prefix() {
+      .form-select {
+        padding: 0.8rem 3.5rem 0.8rem 1.5rem;
+        min-height: 56px;
+      }
     }
   </style>
 </head>
@@ -344,11 +416,25 @@
                   <select class="form-select" id="district" required>
                     <option value="">-- Select District --</option>
                     <option value="Bengaluru Urban">Bengaluru Urban</option>
+                    <option value="Bengaluru Rural">Bengaluru Rural</option>
                     <option value="Mysuru">Mysuru</option>
                     <option value="Hubballi">Hubballi</option>
                     <option value="Mangaluru">Mangaluru</option>
                     <option value="Belagavi">Belagavi</option>
                     <option value="Kalaburagi">Kalaburagi</option>
+                    <option value="Dharwad">Dharwad</option>
+                    <option value="Ballari">Ballari</option>
+                    <option value="Vijayapura">Vijayapura</option>
+                    <option value="Tumakuru">Tumakuru</option>
+                    <option value="Shivamogga">Shivamogga</option>
+                    <option value="Davanagere">Davanagere</option>
+                    <option value="Raichur">Raichur</option>
+                    <option value="Bagalkote">Bagalkote</option>
+                    <option value="Hassan">Hassan</option>
+                    <option value="Kolar">Kolar</option>
+                    <option value="Udupi">Udupi</option>
+                    <option value="Chikkamagaluru">Chikkamagaluru</option>
+                    <option value="Mandya">Mandya</option>
                   </select>
                 </div>
                 <div class="col-md-5">
@@ -356,11 +442,23 @@
                   <select class="form-select" id="businessType" required>
                     <option value="">-- Select Business Type --</option>
                     <option value="IT Services">IT Services</option>
+                    <option value="Software Development">Software Development</option>
                     <option value="Manufacturing">Manufacturing</option>
                     <option value="Retail">Retail</option>
                     <option value="Healthcare">Healthcare</option>
                     <option value="Education">Education</option>
                     <option value="Real Estate">Real Estate</option>
+                    <option value="Hospitality">Hospitality</option>
+                    <option value="Finance">Finance &amp; Banking</option>
+                    <option value="E-commerce">E-commerce</option>
+                    <option value="Logistics">Logistics</option>
+                    <option value="Agriculture">Agriculture</option>
+                    <option value="Construction">Construction</option>
+                    <option value="Automobile">Automobile</option>
+                    <option value="Pharmaceuticals">Pharmaceuticals</option>
+                    <option value="Textiles">Textiles</option>
+                    <option value="Food Processing">Food Processing</option>
+                    <option value="Renewable Energy">Renewable Energy</option>
                   </select>
                 </div>
                 <div class="col-md-2">
@@ -407,7 +505,7 @@
         <!-- Developer Card with PHOTO & 3D -->
         <div class="dev-card" data-aos="flip-left" data-aos-duration="1000">
           <div class="dev-avatar">
-            <!-- Replace src with your actual photo. For demo, we use a placeholder avatar -->
+            <!-- Replace src with your actual photo path -->
             <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231b4a8b' /%3E%3Ctext x='50' y='58' font-size='32' text-anchor='middle' fill='white' font-family='Arial'%3ESK%3C/text%3E%3C/svg%3E" alt="Santhosh Kumar" />
           </div>
           <div class="dev-info">
@@ -497,7 +595,7 @@
 
     // Mock data generator (rich, realistic)
     function generateMockLeads(district, type) {
-      const names = ['Axiom Solutions', 'Vista Tech', 'Prime Manufacturing', 'Healwell Clinics', 'EduNova', 'Urban Spaces', 'Nova IT', 'GreenLeaf Retail'];
+      const names = ['Axiom Solutions', 'Vista Tech', 'Prime Manufacturing', 'Healwell Clinics', 'EduNova', 'Urban Spaces', 'Nova IT', 'GreenLeaf Retail', 'Digital Core', 'Skyline Ventures'];
       const addresses = [`${district} Industrial Area`, `${district} Tech Park`, `${district} Main Rd`, `${district} Business Hub`, `${district} Downtown`];
       const contacts = ['+91 98765 43210', '+91 87654 32109', '+91 76543 21098', '+91 65432 10987'];
       const decisionMakers = ['Ravi Kumar (CEO)', 'Priya Singh (Director)', 'Amit Patel (MD)', 'Sneha Reddy (VP)', 'Vikram Rao (Founder)'];
@@ -505,7 +603,7 @@
       const statuses = ['🔥 High Intent', 'Warm Lead', 'Warm Lead', 'Cold Lead'];
       const sources = ['Meta Ad Library', 'Google Maps', 'LinkedIn', 'Website'];
 
-      return Array.from({ length: 7 + Math.floor(Math.random() * 4) }, (_, i) => {
+      return Array.from({ length: 8 + Math.floor(Math.random() * 5) }, (_, i) => {
         const warmIdx = i % warmReasons.length;
         const statusIdx = (i % 3 === 0) ? 0 : (i % 2 === 0 ? 1 : 2);
         return {
@@ -572,6 +670,15 @@
       link.click();
       URL.revokeObjectURL(link.href);
     }
+
+    // Ensure dropdowns work properly on all devices
+    $('select.form-select').on('touchstart', function() {
+      $(this).focus();
+    });
+
+    $('select.form-select').on('focus', function() {
+      this.scrollTop = 0;
+    });
   });
 </script>
 </body>
